@@ -1,798 +1,2018 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Naa Food - Jasa order Kopi Kenangan dengan harga terjangkau. Tersedia berbagai pilihan coffee, non coffee, dan food. Minimal order 2 item. Sistem pick up di outlet.">
-
-    <meta name="keywords"
-          content="Naa Food, Jasdor KopKen, Jasa Order Kopi Kenangan, KopKen, Kopi Kenangan">
-
-    <meta name="author"
-          content="Naa Food">
-
-    <title>Naa Food - Jasdor KopKen</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff7f8;
-            color: #3b2025;
-            line-height: 1.5;
-        }
-
-        /* HEADER */
-
-        header {
-            background: linear-gradient(
-                135deg,
-                #d91f4d,
-                #ef4267
-            );
-
-            color: white;
-            text-align: center;
-            padding: 30px 20px 35px;
-
-            border-radius: 0 0 30px 30px;
-        }
-
-        header .small-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        header h1 {
-            font-size: 38px;
-            margin-bottom: 5px;
-            font-weight: 800;
-        }
-
-        header p {
-            font-size: 15px;
-            margin-top: 8px;
-        }
-
-        .heart {
-            color: #ffd5df;
-        }
-
-        /* INFO */
-
-        .info-container {
-            max-width: 900px;
-            margin: -18px auto 25px;
-            padding: 0 15px;
-        }
-
-        .info-box {
-            background: white;
-            border-radius: 18px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
-        }
-
-        .minimal {
-            display: inline-block;
-            background: #ffe1e8;
-            color: #d91f4d;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .info-box p {
-            font-size: 14px;
-            margin: 5px 0;
-        }
-
-        /* CONTENT */
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 10px 15px 40px;
-        }
-
-        /* SECTION */
-
-        .section {
-            margin-bottom: 35px;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .section-title span {
-            display: inline-block;
-            background: #ffe1e8;
-            color: #d91f4d;
-            border: 2px dashed #e86a88;
-            padding: 8px 30px;
-            border-radius: 30px;
-            font-size: 23px;
-            font-weight: 800;
-        }
-
-        /* MENU GRID */
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-        }
-
-        .menu-card {
-            background: white;
-            border-radius: 18px;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-
-            transition: 0.2s;
-        }
-
-        .menu-card:hover {
-            transform: translateY(-3px);
-        }
-
-        .menu-icon {
-            font-size: 42px;
-            margin-bottom: 8px;
-        }
-
-        .menu-name {
-            font-weight: bold;
-            font-size: 15px;
-            min-height: 42px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .price {
-            color: #d91f4d;
-            font-weight: bold;
-            margin-top: 8px;
-            font-size: 15px;
-        }
-
-        /* ORDER */
-
-        .order-section {
-            background: white;
-            border-radius: 25px;
-            padding: 25px 20px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            margin-top: 25px;
-        }
-
-        .order-section h2 {
-            color: #d91f4d;
-            margin-bottom: 10px;
-        }
-
-        .order-section p {
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .whatsapp-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .wa-button {
-            display: inline-block;
-            text-decoration: none;
-            color: white;
-            background: #25D366;
-            padding: 13px 22px;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .wa-button:hover {
-            background: #1ebe5d;
-            transform: translateY(-2px);
-        }
-
-        /* HOW TO ORDER */
-
-        .steps {
-            max-width: 700px;
-            margin: 20px auto 0;
-            text-align: left;
-        }
-
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .step-number {
-            min-width: 30px;
-            height: 30px;
-            background: #d91f4d;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-
-        /* NOTICE */
-
-        .notice {
-            background: #fff0f3;
-            border: 1px solid #f3a5b7;
-            border-radius: 15px;
-            padding: 15px;
-            margin-top: 20px;
-            font-size: 13px;
-        }
-
-        .notice strong {
-            color: #d91f4d;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #3b2025;
-            color: white;
-            text-align: center;
-            padding: 25px 15px;
-            margin-top: 30px;
-        }
-
-        footer p {
-            font-size: 13px;
-            margin: 5px 0;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 800px) {
-
-            header h1 {
-                font-size: 32px;
-            }
-
-            .menu-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-
-        }
-
-        @media (max-width: 450px) {
-
-            header {
-                padding: 25px 15px 30px;
-            }
-
-            header h1 {
-                font-size: 28px;
-            }
-
-            header p {
-                font-size: 13px;
-            }
-
-            .section-title span {
-                font-size: 19px;
-                padding: 7px 22px;
-            }
-
-            .menu-card {
-                padding: 12px 8px;
-            }
-
-            .menu-icon {
-                font-size: 35px;
-            }
-
-            .menu-name {
-                font-size: 13px;
-            }
-
-            .price {
-                font-size: 13px;
-            }
-
-            .wa-button {
-                width: 100%;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Naa Food - Jasa Order KopKen</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f7f7f7;
+    color:#222;
+    padding-bottom:90px;
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+.header{
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid #eee;
+}
+
+.header-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:800;
+    color:#c92338;
+}
+
+.cart-button{
+    border:none;
+    background:#c92338;
+    color:white;
+    padding:10px 15px;
+    border-radius:25px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.selected-outlet{
+    background:#fff;
+    padding:14px 16px;
+    border-bottom:1px solid #eee;
+}
+
+.selected-outlet small{
+    color:#777;
+}
+
+.selected-outlet-name{
+    font-weight:bold;
+    margin-top:4px;
+}
+
+.page{
+    max-width:900px;
+    margin:auto;
+}
+
+.section{
+    padding:18px 15px;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.search-box{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    margin-bottom:15px;
+    font-size:15px;
+    outline:none;
+}
+
+.search-box:focus{
+    border-color:#c92338;
+}
+
+.outlet-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.outlet-card{
+    background:white;
+    border-radius:16px;
+    padding:16px;
+    border:1px solid #eee;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.outlet-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 15px rgba(0,0,0,.06);
+}
+
+.outlet-card.closed{
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.outlet-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.outlet-name{
+    font-weight:bold;
+    font-size:17px;
+}
+
+.outlet-address{
+    font-size:13px;
+    color:#777;
+    margin-top:7px;
+}
+
+.status{
+    font-size:12px;
+    font-weight:bold;
+    padding:6px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+}
+
+.open{
+    background:#e4f8ea;
+    color:#18833a;
+}
+
+.closed-status{
+    background:#ffe5e5;
+    color:#c62828;
+}
+
+.closed-text{
+    margin-top:10px;
+    font-size:12px;
+    color:#c62828;
+}
+
+.menu-page{
+    display:none;
+}
+
+.category-tabs{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:10px 15px;
+    background:white;
+    border-bottom:1px solid #eee;
+    scrollbar-width:none;
+}
+
+.category-tabs::-webkit-scrollbar{
+    display:none;
+}
+
+.category-tabs button{
+    white-space:nowrap;
+    border:1px solid #ddd;
+    background:white;
+    padding:10px 18px;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.category-tabs button.active{
+    background:#c92338;
+    color:white;
+    border-color:#c92338;
+}
+
+.change-outlet{
+    display:block;
+    margin:15px;
+    width:calc(100% - 30px);
+    border:none;
+    background:#fff;
+    border:1px solid #ddd;
+    padding:12px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.menu-card{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid #eee;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.menu-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(0,0,0,.06);
+}
+
+.menu-card.out-of-stock{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.menu-image{
+    height:130px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:65px;
+    background:#fafafa;
+}
+
+.menu-info{
+    padding:12px;
+}
+
+.menu-name{
+    font-size:14px;
+    font-weight:bold;
+    min-height:40px;
+}
+
+.menu-price{
+    color:#c92338;
+    font-weight:bold;
+    margin-top:7px;
+    font-size:14px;
+}
+
+.stock-label{
+    font-size:11px;
+    margin-top:7px;
+    color:#18833a;
+}
+
+.stock-label.empty{
+    color:#c62828;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+}
+
+.modal-content{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    max-height:92vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:25px 25px 0 0;
+    padding:20px;
+}
+
+.close{
+    float:right;
+    border:none;
+    background:#eee;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.modal-product{
+    clear:both;
+    padding-top:10px;
+}
+
+.modal-image{
+    font-size:75px;
+    text-align:center;
+}
+
+.modal-product h2{
+    margin:10px 0 5px;
+}
+
+.modal-price{
+    color:#c92338;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.option-title{
+    margin-top:20px;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.option{
+    border:1px solid #ddd;
+    background:white;
+    padding:12px 16px;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+.option.active{
+    border:2px solid #c92338;
+    color:#c92338;
+    font-weight:bold;
+}
+
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.qty-btn{
+    width:40px;
+    height:40px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.add-cart{
+    width:100%;
+    background:#c92338;
+    color:white;
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:bold;
+    margin-top:20px;
+    cursor:pointer;
+}
+
+.cart-modal{
+    display:none;
+    position:fixed;
+    z-index:1100;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:white;
+    overflow-y:auto;
+}
+
+.cart-header{
+    position:sticky;
+    top:0;
+    background:white;
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #eee;
+    z-index:2;
+}
+
+.cart-items{
+    padding:15px;
+    padding-bottom:130px;
+}
+
+.cart-item{
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:12px;
+}
+
+.cart-item-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.cart-item-name{
+    font-weight:bold;
+}
+
+.cart-item-price{
+    font-weight:bold;
+    color:#c92338;
+    white-space:nowrap;
+}
+
+.cart-detail{
+    font-size:12px;
+    color:#777;
+    margin-top:5px;
+    line-height:1.6;
+}
+
+.cart-controls{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+}
+
+.small-btn{
+    width:30px;
+    height:30px;
+    border:none;
+    background:white;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.remove-btn{
+    margin-left:auto;
+    color:#c62828;
+}
+
+.cart-bottom{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    background:white;
+    border-top:1px solid #eee;
+    padding:15px;
+    z-index:5;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    font-weight:bold;
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.checkout{
+    width:100%;
+    background:#25D366;
+    color:white;
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.checkout:disabled{
+    background:#aaa;
+    cursor:not-allowed;
+}
+
+.empty-cart{
+    text-align:center;
+    color:#777;
+    padding:50px 20px;
+}
+
+.back-button{
+    margin-bottom:15px;
+    border:none;
+    background:transparent;
+    color:#c92338;
+    font-weight:bold;
+    cursor:pointer;
+    padding:0;
+}
+
+@media(max-width:450px){
+
+    .menu-grid{
+        gap:10px;
+    }
+
+    .menu-image{
+        height:115px;
+        font-size:55px;
+    }
+
+    .menu-info{
+        padding:10px;
+    }
+
+    .menu-name{
+        font-size:13px;
+    }
+
+    .outlet-top{
+        align-items:flex-start;
+    }
+
+    .outlet-name{
+        max-width:65%;
+    }
+
+}
+</style>
 </head>
-
 
 <body>
 
-    <!-- HEADER -->
+<!-- HEADER -->
 
-    <header>
+<div class="header">
 
-        <div class="small-title">
-            ☕ Kopi Kenangan
+    <div class="header-top">
+
+        <div class="logo">
+            ♥ Naa Food
         </div>
 
-        <h1>
-            Naa Food <span class="heart">♥</span>
-        </h1>
+        <button class="cart-button" onclick="openCart()">
+            🛒 Keranjang (<span id="cartCount">0</span>)
+        </button>
 
-        <p>
-            Jasa Order KopKen • Praktis • Hemat • Bikin Nagih!
-        </p>
+    </div>
 
-    </header>
+    <div class="selected-outlet">
+
+        <small>Outlet yang dipilih</small>
+
+        <div class="selected-outlet-name" id="selectedOutletText">
+            Belum memilih outlet
+        </div>
+
+    </div>
+
+</div>
 
 
-    <!-- INFO -->
+<!-- OUTLET PAGE -->
 
-    <div class="info-container">
+<div class="page" id="outletPage">
 
-        <div class="info-box">
+    <div class="section">
 
-            <div class="minimal">
-                ♥ MINIMAL ORDER 2 ITEM ♥
+        <div class="section-title">
+            Pilih Outlet
+        </div>
+
+        <input
+            type="text"
+            class="search-box"
+            placeholder="🔍 Cari outlet..."
+            onkeyup="searchOutlet(this.value)"
+        >
+
+        <div class="outlet-list" id="outletList"></div>
+
+    </div>
+
+</div>
+
+
+<!-- MENU PAGE -->
+
+<div class="menu-page" id="menuPage">
+
+    <button class="change-outlet" onclick="changeOutlet()">
+        ← Ganti Outlet
+    </button>
+
+    <div class="category-tabs">
+
+        <button class="active" onclick="showCategory('coffee',this)">
+            ☕ Coffee
+        </button>
+
+        <button onclick="showCategory('noncoffee',this)">
+            🥤 Non Coffee
+        </button>
+
+        <button onclick="showCategory('food',this)">
+            🍞 Food
+        </button>
+
+    </div>
+
+    <div class="page">
+
+        <div class="section">
+
+            <div class="section-title" id="menuTitle">
+                ☕ Coffee
             </div>
 
-            <p>
-                Harga yang tertera adalah harga jasdor.
-            </p>
-
-            <p>
-                <strong>Sistem pick up di outlet.</strong>
-            </p>
-
-            <p>
-                Naa Food bukan layanan delivery.
-            </p>
+            <div class="menu-grid" id="menuGrid"></div>
 
         </div>
 
     </div>
 
+</div>
 
-    <main class="container">
 
+<!-- PRODUCT MODAL -->
 
-        <!-- COFFEE -->
+<div class="modal" id="productModal">
 
-        <section class="section">
+    <div class="modal-content">
 
-            <div class="section-title">
-                <span>☕ Coffee</span>
+        <button class="close" onclick="closeProduct()">
+            ×
+        </button>
+
+        <div class="modal-product">
+
+            <div class="modal-image" id="modalImage">
+                ☕
             </div>
 
-            <div class="menu-grid">
+            <h2 id="modalName"></h2>
 
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Toffee Nut Aren Latte
-                    </div>
-                    <div class="price">
-                        R 14.500 • L 18.000
-                    </div>
+            <div class="modal-price" id="modalPrice"></div>
+
+            <div id="drinkOptions">
+
+                <div class="option-title">
+                    Temperature
+                </div>
+
+                <div class="options">
+
+                    <button class="option active temp-option"
+                        onclick="selectOption('temp','Ice',this)">
+                        🧊 Ice
+                    </button>
+
+                    <button class="option temp-option"
+                        onclick="selectOption('temp','Hot',this)">
+                        ☕ Hot
+                    </button>
+
                 </div>
 
 
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Toffee Nut Latte
-                    </div>
-                    <div class="price">
-                        R 13.500 • L 17.000
-                    </div>
+                <div class="option-title">
+                    Size
+                </div>
+
+                <div class="options">
+
+                    <button class="option active size-option"
+                        onclick="selectOption('size','Regular',this)">
+                        Regular
+                    </button>
+
+                    <button class="option size-option"
+                        onclick="selectOption('size','Large',this)">
+                        Large
+                    </button>
+
                 </div>
 
 
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Toffee Nut Oat Latte
-                    </div>
-                    <div class="price">
-                        R 15.000 • L 18.500
-                    </div>
+                <div class="option-title">
+                    Beans
+                </div>
+
+                <div class="options">
+
+                    <button class="option active beans-option"
+                        onclick="selectOption('beans','Kenangan Blend',this)">
+                        Kenangan Blend
+                    </button>
+
+                    <button class="option beans-option"
+                        onclick="selectOption('beans','Juara Beans',this)">
+                        Juara Beans
+                    </button>
+
                 </div>
 
 
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Kopi Kenangan Mantan
-                    </div>
-                    <div class="price">
-                        R 13.500 • L 16.500
-                    </div>
+                <div class="option-title">
+                    Sugar Level
+                </div>
+
+                <div class="options">
+
+                    <button class="option active sugar-option"
+                        onclick="selectOption('sugar','Normal Sugar',this)">
+                        Normal
+                    </button>
+
+                    <button class="option sugar-option"
+                        onclick="selectOption('sugar','Less Sugar',this)">
+                        Less Sugar
+                    </button>
+
+                    <button class="option sugar-option"
+                        onclick="selectOption('sugar','No Sugar',this)">
+                        No Sugar
+                    </button>
+
                 </div>
 
 
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Spanish Latte
-                    </div>
-                    <div class="price">
-                        R 13.500 • L 17.500
-                    </div>
+                <div class="option-title">
+                    Ice Level
                 </div>
 
+                <div class="options">
 
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Butterscotch Aren Latte
-                    </div>
-                    <div class="price">
-                        R 14.000 • L 17.500
-                    </div>
-                </div>
+                    <button class="option active ice-option"
+                        onclick="selectOption('ice','Normal Ice',this)">
+                        Normal Ice
+                    </button>
 
+                    <button class="option ice-option"
+                        onclick="selectOption('ice','Less Ice',this)">
+                        Less Ice
+                    </button>
 
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Pistachio Aren
-                    </div>
-                    <div class="price">
-                        R 13.500 • L 17.000
-                    </div>
-                </div>
+                    <button class="option ice-option"
+                        onclick="selectOption('ice','No Ice',this)">
+                        No Ice
+                    </button>
 
-
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Americano
-                    </div>
-                    <div class="price">
-                        R 12.500 • L 15.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Avocado Coffee
-                    </div>
-                    <div class="price">
-                        R 18.000 • L 23.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Creamy Aren
-                    </div>
-                    <div class="price">
-                        R 15.000 • L 19.500
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        Butterscotch Sea Salt Latte
-                    </div>
-                    <div class="price">
-                        R 16.500 • L 20.500
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">☕</div>
-                    <div class="menu-name">
-                        KKM Frappe
-                    </div>
-                    <div class="price">
-                        R 17.500 • L 21.000
-                    </div>
                 </div>
 
             </div>
 
-        </section>
 
+            <div class="quantity">
 
-        <!-- NON COFFEE -->
+                <button class="qty-btn" onclick="changeQty(-1)">
+                    −
+                </button>
 
-        <section class="section">
+                <strong id="qtyText">1</strong>
 
-            <div class="section-title">
-                <span>🥤 Non Coffee</span>
-            </div>
-
-            <div class="menu-grid">
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍋</div>
-                    <div class="menu-name">
-                        Fresh Lemonade
-                    </div>
-                    <div class="price">
-                        L 13.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍵</div>
-                    <div class="menu-name">
-                        Toffee Nut Choco Macchiato
-                    </div>
-                    <div class="price">
-                        R 15.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🥛</div>
-                    <div class="menu-name">
-                        Butterscotch Sea Salt Crumble
-                    </div>
-                    <div class="price">
-                        R 15.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🥛</div>
-                    <div class="menu-name">
-                        Babyccino
-                    </div>
-                    <div class="price">
-                        R 13.500
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍪</div>
-                    <div class="menu-name">
-                        Milk Oreo Crumble
-                    </div>
-                    <div class="price">
-                        R 17.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🥑</div>
-                    <div class="menu-name">
-                        Avocado Caramel
-                    </div>
-                    <div class="price">
-                        R 18.000 • L 23.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🥑</div>
-                    <div class="menu-name">
-                        Avocado Milk
-                    </div>
-                    <div class="price">
-                        R 16.000 • L 21.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍫</div>
-                    <div class="menu-name">
-                        Dutch Choco
-                    </div>
-                    <div class="price">
-                        R 17.000 • L 22.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍫</div>
-                    <div class="menu-name">
-                        Hazelnut Choco Milk Tea
-                    </div>
-                    <div class="price">
-                        R 15.000 • L 19.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🦖</div>
-                    <div class="menu-name">
-                        Milo Dinosaurus
-                    </div>
-                    <div class="price">
-                        R 15.500 • L 19.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍪</div>
-                    <div class="menu-name">
-                        Oreo Shake
-                    </div>
-                    <div class="price">
-                        R 17.000 • L 21.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍵</div>
-                    <div class="menu-name">
-                        Matcha / Outside Matcha
-                    </div>
-                    <div class="price">
-                        R 16.500 • L 20.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍓</div>
-                    <div class="menu-name">
-                        Raspberry Hibiscus
-                    </div>
-                    <div class="price">
-                        R 14.000 • L 17.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍋</div>
-                    <div class="menu-name">
-                        Lemon Black Tea
-                    </div>
-                    <div class="price">
-                        R 13.500 • L 18.000
-                    </div>
-                </div>
-
-
-                <div class="menu-card">
-                    <div class="menu-icon">🧋</div>
-                    <div class="menu-name">
-                        Kenangan Milk Tea
-                    </div>
-                    <div class="price">
-                        R 14.500 • L 18.000
-                    </div>
-                </div>
+                <button class="qty-btn" onclick="changeQty(1)">
+                    +
+                </button>
 
             </div>
 
-        </section>
+
+            <button class="add-cart" onclick="addToCart()">
+                + Tambahkan ke Keranjang
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 
-        <!-- FOOD -->
+<!-- CART -->
 
-        <section class="section">
+<div class="cart-modal" id="cartModal">
 
-            <div class="section-title">
-                <span>🍞 Food</span>
+    <div class="cart-header">
+
+        <h2>🛒 Keranjang</h2>
+
+        <button class="close" onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-bottom">
+
+        <div class="total">
+
+            <span>Total</span>
+
+            <span id="cartTotal">
+                Rp0
+            </span>
+
+        </div>
+
+        <button class="checkout" id="checkoutButton" onclick="checkoutWhatsApp()">
+            💬 Pesan via WhatsApp
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   NOMOR WHATSAPP ADMIN
+   ===================================================== */
+
+const whatsappNumbers = [
+    "6287894850773",
+    "6285781545914"
+];
+
+
+/* =====================================================
+   DATA OUTLET
+   ===================================================== */
+
+const outlets = [
+
+    {
+        id:1,
+        name:"Ruko Juanda Ciputat",
+        address:"Ruko Juanda Ciputat",
+        open:true,
+
+        stock:{
+            "Toffee Nut Aren Latte":true,
+            "Toffee Nut Latte":true,
+            "Toffee Nut Oat Latte":true,
+            "Kopi Kenangan Mantan":true,
+            "Spanish Latte":true,
+            "Butterscotch Aren Latte":true,
+            "Pistachio Aren":true,
+            "Americano":true,
+            "Avocado Coffee":true,
+            "Creamy Aren":false,
+            "Butterscotch Sea Salt Latte":true,
+
+            "Fresh Lemonade":true,
+            "Dutch Choco":true,
+            "Avocado Milk":true,
+            "Kenangan Milk Tea":true,
+            "Matcha":true,
+            "Oreo Shake":true,
+
+            "Choco Croissant":true,
+            "Butter Croissant":true,
+            "Croissant Abon":true,
+            "Salt Bread Ori":true,
+            "Roti Keju Manis":true
+        }
+    },
+
+
+    {
+        id:2,
+        name:"Ruko UIN (FCK)",
+        address:"Jl. Ir. H. Juanda, Pisangan",
+        open:true,
+
+        stock:{
+            "Toffee Nut Aren Latte":true,
+            "Toffee Nut Latte":false,
+            "Toffee Nut Oat Latte":true,
+            "Kopi Kenangan Mantan":true,
+            "Spanish Latte":true,
+            "Butterscotch Aren Latte":false,
+            "Pistachio Aren":true,
+            "Americano":true,
+            "Avocado Coffee":false,
+            "Creamy Aren":true,
+            "Butterscotch Sea Salt Latte":true,
+
+            "Fresh Lemonade":true,
+            "Dutch Choco":true,
+            "Avocado Milk":false,
+            "Kenangan Milk Tea":true,
+            "Matcha":true,
+            "Oreo Shake":false,
+
+            "Choco Croissant":true,
+            "Butter Croissant":true,
+            "Croissant Abon":false,
+            "Salt Bread Ori":true,
+            "Roti Keju Manis":true
+        }
+    },
+
+
+    {
+        id:3,
+        name:"Outlet Contoh 3",
+        address:"Silakan ganti dengan alamat outlet",
+        open:false,
+        stock:{}
+    }
+
+];
+
+
+/* =====================================================
+   DATA MENU
+   ===================================================== */
+
+const menus = {
+
+    coffee:[
+
+        {
+            name:"Toffee Nut Aren Latte",
+            regular:14500,
+            large:18000,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Toffee Nut Latte",
+            regular:13500,
+            large:17000,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Toffee Nut Oat Latte",
+            regular:15000,
+            large:18500,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Kopi Kenangan Mantan",
+            regular:13500,
+            large:16500,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Spanish Latte",
+            regular:13500,
+            large:17500,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Butterscotch Aren Latte",
+            regular:14000,
+            large:17500,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Pistachio Aren",
+            regular:13500,
+            large:17000,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Americano",
+            regular:12500,
+            large:15000,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Avocado Coffee",
+            regular:18000,
+            large:23000,
+            icon:"🥑",
+            type:"drink"
+        },
+
+        {
+            name:"Creamy Aren",
+            regular:15000,
+            large:19500,
+            icon:"☕",
+            type:"drink"
+        },
+
+        {
+            name:"Butterscotch Sea Salt Latte",
+            regular:16500,
+            large:20500,
+            icon:"☕",
+            type:"drink"
+        }
+
+    ],
+
+
+    noncoffee:[
+
+        {
+            name:"Fresh Lemonade",
+            regular:13000,
+            large:13000,
+            icon:"🍋",
+            type:"drink"
+        },
+
+        {
+            name:"Dutch Choco",
+            regular:17000,
+            large:22000,
+            icon:"🍫",
+            type:"drink"
+        },
+
+        {
+            name:"Avocado Milk",
+            regular:16000,
+            large:21000,
+            icon:"🥑",
+            type:"drink"
+        },
+
+        {
+            name:"Kenangan Milk Tea",
+            regular:14500,
+            large:18000,
+            icon:"🧋",
+            type:"drink"
+        },
+
+        {
+            name:"Matcha",
+            regular:16500,
+            large:20000,
+            icon:"🍵",
+            type:"drink"
+        },
+
+        {
+            name:"Oreo Shake",
+            regular:17000,
+            large:21000,
+            icon:"🍪",
+            type:"drink"
+        }
+
+    ],
+
+
+    food:[
+
+        {
+            name:"Choco Croissant",
+            regular:13000,
+            large:13000,
+            icon:"🥐",
+            type:"food"
+        },
+
+        {
+            name:"Butter Croissant",
+            regular:10500,
+            large:10500,
+            icon:"🥐",
+            type:"food"
+        },
+
+        {
+            name:"Croissant Abon",
+            regular:13000,
+            large:13000,
+            icon:"🥐",
+            type:"food"
+        },
+
+        {
+            name:"Salt Bread Ori",
+            regular:9500,
+            large:9500,
+            icon:"🍞",
+            type:"food"
+        },
+
+        {
+            name:"Roti Keju Manis",
+            regular:9500,
+            large:9500,
+            icon:"🍞",
+            type:"food"
+        }
+
+    ]
+
+};
+
+
+/* =====================================================
+   VARIABLE
+   ===================================================== */
+
+let selectedOutlet = null;
+let currentCategory = "coffee";
+let selectedProduct = null;
+let quantity = 1;
+
+let cart = [];
+
+let selectedOptions = {
+    temp:"Ice",
+    size:"Regular",
+    beans:"Kenangan Blend",
+    sugar:"Normal Sugar",
+    ice:"Normal Ice"
+};
+
+
+/* =====================================================
+   FORMAT RUPIAH
+   ===================================================== */
+
+function formatRupiah(number){
+
+    return new Intl.NumberFormat("id-ID",{
+        style:"currency",
+        currency:"IDR",
+        minimumFractionDigits:0
+    }).format(number);
+
+}
+
+
+/* =====================================================
+   RENDER OUTLET
+   ===================================================== */
+
+function renderOutlets(data = outlets){
+
+    const outletList = document.getElementById("outletList");
+
+    outletList.innerHTML = "";
+
+    if(data.length === 0){
+
+        outletList.innerHTML = `
+            <div class="empty-cart">
+                Outlet tidak ditemukan.
+            </div>
+        `;
+
+        return;
+    }
+
+    data.forEach(outlet => {
+
+        const card = document.createElement("div");
+
+        card.className =
+            "outlet-card " +
+            (!outlet.open ? "closed" : "");
+
+        card.innerHTML = `
+
+            <div class="outlet-top">
+
+                <div class="outlet-name">
+                    ${outlet.name}
+                </div>
+
+                <div class="status ${
+                    outlet.open
+                    ? "open"
+                    : "closed-status"
+                }">
+
+                    ${
+                        outlet.open
+                        ? "● Buka"
+                        : "● Tutup"
+                    }
+
+                </div>
+
             </div>
 
-            <div class="menu-grid">
+            <div class="outlet-address">
+                ${outlet.address}
+            </div>
 
-                <div class="menu-card">
-                    <div class="menu-icon">🥐</div>
-                    <div class="menu-name">
-                        Choco Croissant
+            ${
+                !outlet.open
+                ? `
+                    <div class="closed-text">
+                        Outlet sedang tutup dan tidak dapat dipilih.
                     </div>
-                    <div class="price">
-                        13.000
-                    </div>
+                `
+                : ""
+            }
+
+        `;
+
+        if(outlet.open){
+
+            card.onclick = function(){
+                selectOutlet(outlet.id);
+            };
+
+        }
+
+        outletList.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   SEARCH OUTLET
+   ===================================================== */
+
+function searchOutlet(keyword){
+
+    const search = keyword.toLowerCase().trim();
+
+    const filtered = outlets.filter(outlet =>
+
+        outlet.name.toLowerCase().includes(search) ||
+        outlet.address.toLowerCase().includes(search)
+
+    );
+
+    renderOutlets(filtered);
+
+}
+
+
+/* =====================================================
+   PILIH OUTLET
+   ===================================================== */
+
+function selectOutlet(id){
+
+    const outlet = outlets.find(item => item.id === id);
+
+    if(!outlet || !outlet.open){
+
+        alert("Outlet sedang tutup.");
+
+        return;
+    }
+
+    selectedOutlet = outlet;
+
+    document.getElementById("selectedOutletText").textContent =
+        outlet.name;
+
+    document.getElementById("outletPage").style.display =
+        "none";
+
+    document.getElementById("menuPage").style.display =
+        "block";
+
+    showCategory("coffee",
+        document.querySelector(".category-tabs button")
+    );
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   GANTI OUTLET
+   ===================================================== */
+
+function changeOutlet(){
+
+    document.getElementById("menuPage").style.display =
+        "none";
+
+    document.getElementById("outletPage").style.display =
+        "block";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   SHOW CATEGORY
+   ===================================================== */
+
+function showCategory(category, button){
+
+    currentCategory = category;
+
+    document.querySelectorAll(".category-tabs button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    const titles = {
+
+        coffee:"☕ Coffee",
+        noncoffee:"🥤 Non Coffee",
+        food:"🍞 Food"
+
+    };
+
+    document.getElementById("menuTitle").textContent =
+        titles[category];
+
+    renderMenu();
+
+}
+
+
+/* =====================================================
+   RENDER MENU
+   ===================================================== */
+
+function renderMenu(){
+
+    const grid = document.getElementById("menuGrid");
+
+    grid.innerHTML = "";
+
+    if(!selectedOutlet){
+
+        grid.innerHTML = `
+            <div class="empty-cart">
+                Silakan pilih outlet terlebih dahulu.
+            </div>
+        `;
+
+        return;
+    }
+
+    menus[currentCategory].forEach(product => {
+
+        const available =
+            selectedOutlet.stock[product.name] === true;
+
+        const card = document.createElement("div");
+
+        card.className =
+            "menu-card " +
+            (!available ? "out-of-stock" : "");
+
+        const priceText =
+            product.regular === product.large
+            ? formatRupiah(product.regular)
+            : formatRupiah(product.regular) +
+              " - " +
+              formatRupiah(product.large);
+
+        card.innerHTML = `
+
+            <div class="menu-image">
+                ${product.icon}
+            </div>
+
+            <div class="menu-info">
+
+                <div class="menu-name">
+                    ${product.name}
                 </div>
 
-
-                <div class="menu-card">
-                    <div class="menu-icon">🥐</div>
-                    <div class="menu-name">
-                        Butter Croissant
-                    </div>
-                    <div class="price">
-                        10.500
-                    </div>
+                <div class="menu-price">
+                    ${priceText}
                 </div>
 
+                <div class="stock-label ${
+                    available ? "" : "empty"
+                }">
 
-                <div class="menu-card">
-                    <div class="menu-icon">🥐</div>
-                    <div class="menu-name">
-                        Croissant Abon
-                    </div>
-                    <div class="price">
-                        13.000
-                    </div>
+                    ${
+                        available
+                        ? "✓ Tersedia"
+                        : "✕ Habis"
+                    }
+
                 </div>
 
+            </div>
 
-                <div class="menu-card">
-                    <div class="menu-icon">🍞</div>
-                    <div class="menu-name">
-                        Salt Bread Ori
+        `;
+
+        if(available){
+
+            card.onclick = function(){
+                openProduct(product);
+            };
+
+        }
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   OPEN PRODUCT
+   ===================================================== */
+
+function openProduct(product){
+
+    selectedProduct = product;
+
+    quantity = 1;
+
+    selectedOptions = {
+        temp:"Ice",
+        size:"Regular",
+        beans:"Kenangan Blend",
+        sugar:"Normal Sugar",
+        ice:"Normal Ice"
+    };
+
+    document.getElementById("modalImage").textContent =
+        product.icon;
+
+    document.getElementById("modalName").textContent =
+        product.name;
+
+    document.getElementById("productModal").style.display =
+        "block";
+
+    document.getElementById("qtyText").textContent =
+        quantity;
+
+    resetOptions();
+
+    if(product.type === "food"){
+
+        document.getElementById("drinkOptions").style.display =
+            "none";
+
+    }else{
+
+        document.getElementById("drinkOptions").style.display =
+            "block";
+
+    }
+
+    updateModalPrice();
+
+}
+
+
+/* =====================================================
+   RESET OPTIONS
+   ===================================================== */
+
+function resetOptions(){
+
+    document.querySelectorAll(".option")
+        .forEach(btn => btn.classList.remove("active"));
+
+    document.querySelector(".temp-option").classList.add("active");
+    document.querySelector(".size-option").classList.add("active");
+    document.querySelector(".beans-option").classList.add("active");
+    document.querySelector(".sugar-option").classList.add("active");
+    document.querySelector(".ice-option").classList.add("active");
+
+}
+
+
+/* =====================================================
+   SELECT OPTION
+   ===================================================== */
+
+function selectOption(type,value,button){
+
+    selectedOptions[type] = value;
+
+    const className = "." + type + "-option";
+
+    document.querySelectorAll(className)
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    updateModalPrice();
+
+}
+
+
+/* =====================================================
+   UPDATE PRICE
+   ===================================================== */
+
+function updateModalPrice(){
+
+    if(!selectedProduct){
+        return;
+    }
+
+    let price;
+
+    if(selectedProduct.type === "food"){
+
+        price = selectedProduct.regular;
+
+    }else{
+
+        price =
+            selectedOptions.size === "Large"
+            ? selectedProduct.large
+            : selectedProduct.regular;
+
+    }
+
+    document.getElementById("modalPrice").textContent =
+        formatRupiah(price);
+
+}
+
+
+/* =====================================================
+   QUANTITY
+   ===================================================== */
+
+function changeQty(amount){
+
+    quantity += amount;
+
+    if(quantity < 1){
+        quantity = 1;
+    }
+
+    if(quantity > 20){
+        quantity = 20;
+    }
+
+    document.getElementById("qtyText").textContent =
+        quantity;
+
+}
+
+
+/* =====================================================
+   CLOSE PRODUCT
+   ===================================================== */
+
+function closeProduct(){
+
+    document.getElementById("productModal").style.display =
+        "none";
+
+    selectedProduct = null;
+
+}
+
+
+/* =====================================================
+   ADD TO CART
+   ===================================================== */
+
+function addToCart(){
+
+    if(!selectedProduct || !selectedOutlet){
+
+        alert("Silakan pilih outlet dan menu.");
+
+        return;
+    }
+
+    let price;
+
+    if(selectedProduct.type === "food"){
+
+        price = selectedProduct.regular;
+
+    }else{
+
+        price =
+            selectedOptions.size === "Large"
+            ? selectedProduct.large
+            : selectedProduct.regular;
+
+    }
+
+    const item = {
+
+        id:Date.now(),
+
+        name:selectedProduct.name,
+
+        icon:selectedProduct.icon,
+
+        price:price,
+
+        quantity:quantity,
+
+        type:selectedProduct.type,
+
+        options:selectedProduct.type === "drink"
+            ? {...selectedOptions}
+            : {}
+
+    };
+
+    cart.push(item);
+
+    updateCart();
+
+    closeProduct();
+
+    alert("Menu berhasil ditambahkan ke keranjang 🛒");
+
+}
+
+
+/* =====================================================
+   UPDATE CART
+   ===================================================== */
+
+function updateCart(){
+
+    const count = cart.reduce(
+        (total,item) => total + item.quantity,
+        0
+    );
+
+    document.getElementById("cartCount").textContent =
+        count;
+
+    const cartItems =
+        document.getElementById("cartItems");
+
+    const cartTotal =
+        document.getElementById("cartTotal");
+
+    const checkoutButton =
+        document.getElementById("checkoutButton");
+
+    if(cart.length === 0){
+
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <div style="font-size:50px;">🛒</div>
+                <br>
+                Keranjang masih kosong.
+                <br><br>
+                Yuk pilih menu dulu!
+            </div>
+        `;
+
+        cartTotal.textContent = "Rp0";
+
+        checkoutButton.disabled = true;
+
+        return;
+    }
+
+    checkoutButton.disabled = false;
+
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    cart.forEach((item,index) => {
+
+        const subtotal =
+            item.price * item.quantity;
+
+        total += subtotal;
+
+        let detail = "";
+
+        if(item.type === "drink"){
+
+            detail = `
+                ${item.options.temp} •
+                ${item.options.size}<br>
+                Beans: ${item.options.beans}<br>
+                Sugar: ${item.options.sugar}<br>
+                Ice: ${item.options.ice}
+            `;
+
+        }
+
+        const div = document.createElement("div");
+
+        div.className = "cart-item";
+
+        div.innerHTML = `
+
+            <div class="cart-item-top">
+
+                <div>
+
+                    <div class="cart-item-name">
+                        ${item.icon} ${item.name}
                     </div>
-                    <div class="price">
-                        9.500
-                    </div>
+
+                    ${
+                        detail
+                        ? `
+                            <div class="cart-detail">
+                                ${detail}
+                            </div>
+                        `
+                        : ""
+                    }
+
                 </div>
 
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍞</div>
-                    <div class="menu-name">
-                        Salt Bread Beef & Cheese
-                    </div>
-                    <div class="price">
-                        11.000
-                    </div>
+                <div class="cart-item-price">
+                    ${formatRupiah(subtotal)}
                 </div>
 
-
-                <div class="menu-card">
-                    <div class="menu-icon">🍞</div>
-                    <div class="menu-name">
-                        Roti Keju Manis
-                    </div>
-                    <div class="price">
-                        9.500
-                    </div>
-                </div>
+            </div>
 
 
-                <div class="menu-card">
-                    <div class="menu-icon">🍞</div>
-                    <div class="menu-name">
-                        Roti Srikaya
-                    </div>
-                    <div class="price">
-                        10.500
-                    </div>
-             
+            <div class="cart-controls">
+
+                <button
+                    class="small-btn"
+                    onclick="changeCartQty(${index},-1)">
+                    −
+                </button>
+
+                <strong>
+                    ${item.quantity}
+                </strong>
+
+                <button
+                    class="small-btn"
+                    onclick="changeCartQty(${index},1)">
+                    +
+                </button>
+
+                <button
+                    class="small-btn remove-btn"
+                    onclick="removeCartItem(${index})">
+                    🗑️
+                </button>
+
+            </div>
+
+        `;
+
+        cartItems.appendChild(div);
+
+    });
+
+    cartTotal.textContent =
+        formatRupiah(total);
+
+}
+
+
+/* =====================================================
+   CHANGE CART QUANTITY
+   ===================================================== */
+
+function changeCartQty(index,amount){
+
+    cart[index].quantity += amount;
+
+    if(cart[index].quantity <= 0){
+
+        cart.splice(index,1);
+
+    }
+
+    updateCart();
+
+}
+
+
+/* =====================================================
+   REMOVE CART ITEM
+   ===================================================== */
+
+function removeCartItem(index){
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+
+/* =====================================================
+   OPEN CART
+   ===================================================== */
+
+function openCart(){
+
+    document.getElementById("cartModal").style.display =
+        "block";
+
+    updateCart();
+
+}
+
+
+/* =====================================================
+   CLOSE CART
+   ===================================================== */
+
+function closeCart(){
+
+    document.getElementById("cartModal").style.display =
+        "none";
+
+}
+
+
+/* =====================================================
+   CHECKOUT WHATSAPP
+   ===================================================== */
+
+function checkoutWhatsApp(){
+
+    if(cart.length === 0){
+
+        alert("Keranjang masih kosong.");
+
+        return;
+    }
+
+    if(!selectedOutlet){
+
+        alert("Silakan pilih outlet terlebih dahulu.");
+
+        return;
+    }
+
+
+    let total = 0;
+
+    let message =
+`Halo Admin Naa Food 👋
+
+Saya mau order Kopi Kenangan.
+
+📍 Outlet:
+${selectedOutlet.name}
+
+🛒 Pesanan:
+`;
+
+
+    cart.forEach((item,index) => {
+
+        const subtotal =
+            item.price * item.quantity;
+
+        total += subtotal;
+
+        message +=
+`
+${index + 1}. ${item.name}
+   Jumlah: ${item.quantity}x
+   Harga: ${formatRupiah(item.price)}
+`;
+
+        if(item.type === "drink"){
+
+            message +=
+`   Suhu: ${item.options.temp}
+   Size: ${item.options.size}
+   Beans: ${item.options.beans}
+   Sugar: ${item.options.sugar}
+   Ice: ${item.options.ice}
+`;
+
+        }
+
+        message +=
+`   Subtotal: ${formatRupiah(subtotal)}
+
+`;
+
+    });
+
+
+    message +=
+`💰 Total:
+${formatRupiah(total)}
+
+Mohon dibantu proses pesanannya ya.
+Terima kasih 🙏
+
+_Naa Food - Jasa Order KopKen_`;
+
+
+    /*
+       Nomor admin dipilih bergantian berdasarkan
+       jumlah order yang dilakukan dari browser.
+    */
+
+    let selectedNumber =
+        localStorage.getItem("naaFoodLastAdmin");
+
+    let numberIndex = 0;
+
+    if(selectedNumber){
+
+        const previousIndex =
+            whatsappNumbers.indexOf(selectedNumber);
+
+        if(previousIndex !== -1){
+
+            numberIndex =
+                (previousIndex + 1) %
+                whatsappNumbers.length;
+
+        }
+
+    }
+
+    selectedNumber =
+        whatsappNumbers[numberIndex];
+
+    localStorage.setItem(
+        "naaFoodLastAdmin",
+        selectedNumber
+    );
+
+
+    const url =
+        "https://wa.me/" +
+        selectedNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+
+    window.open(url,"_blank");
+
+}
+
+
+/* =====================================================
+   CLOSE MODAL KETIKA KLIK AREA LUAR
+   ===================================================== */
+
+window.onclick = function(event){
+
+    const productModal =
+        document.getElementById("productModal");
+
+    if(event.target === productModal){
+
+        closeProduct();
+
+    }
+
+};
+
+
+/* =====================================================
+   INITIAL LOAD
+   ===================================================== */
+
+renderOutlets();
+
+updateCart();
+
+</script>
+
+</body>
+</html>
