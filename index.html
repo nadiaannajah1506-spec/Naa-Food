@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Naa Food - Jasa order Kopi Kenangan dengan harga terjangkau. Tersedia berbagai pilihan coffee, non coffee, dan food. Minimal order 2 item. Sistem pick up di outlet.">
+
+    <meta name="keywords"
+          content="Naa Food, Jasdor KopKen, Jasa Order Kopi Kenangan, KopKen, Kopi Kenangan">
+
+    <meta name="author"
+          content="Naa Food">
+
+    <title>Naa Food - Jasdor KopKen</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff7f8;
+            color: #3b2025;
+            line-height: 1.5;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(
+                135deg,
+                #d91f4d,
+                #ef4267
+            );
+
+            color: white;
+            text-align: center;
+            padding: 30px 20px 35px;
+
+            border-radius: 0 0 30px 30px;
+        }
+
+        header .small-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .heart {
+            color: #ffd5df;
+        }
+
+        /* INFO */
+
+        .info-container {
+            max-width: 900px;
+            margin: -18px auto 25px;
+            padding: 0 15px;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .minimal {
+            display: inline-block;
+            background: #ffe1e8;
+            color: #d91f4d;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        /* CONTENT */
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 10px 15px 40px;
+        }
+
+        /* SECTION */
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title span {
+            display: inline-block;
+            background: #ffe1e8;
+            color: #d91f4d;
+            border: 2px dashed #e86a88;
+            padding: 8px 30px;
+            border-radius: 30px;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        /* MENU GRID */
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 18px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+
+            transition: 0.2s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .menu-icon {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .menu-name {
+            font-weight: bold;
+            font-size: 15px;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price {
+            color: #d91f4d;
+            font-weight: bold;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        /* ORDER */
+
+        .order-section {
+            background: white;
+            border-radius: 25px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-top: 25px;
+        }
+
+        .order-section h2 {
+            color: #d91f4d;
+            margin-bottom: 10px;
+        }
+
+        .order-section p {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .wa-button {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            background: #25D366;
+            padding: 13px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .wa-button:hover {
+            background: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        /* HOW TO ORDER */
+
+        .steps {
+            max-width: 700px;
+            margin: 20px auto 0;
+            text-align: left;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .step-number {
+            min-width: 30px;
+            height: 30px;
+            background: #d91f4d;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* NOTICE */
+
+        .notice {
+            background: #fff0f3;
+            border: 1px solid #f3a5b7;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .notice strong {
+            color: #d91f4d;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #3b2025;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            header {
+                padding: 25px 15px 30px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            header p {
+                font-size: 13px;
+            }
+
+            .section-title span {
+                font-size: 19px;
+                padding: 7px 22px;
+            }
+
+            .menu-card {
+                padding: 12px 8px;
+            }
+
+            .menu-icon {
+                font-size: 35px;
+            }
+
+            .menu-name {
+                font-size: 13px;
+            }
+
+            .price {
+                font-size: 13px;
+            }
+
+            .wa-button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="small-title">
+            ☕ Kopi Kenangan
+        </div>
+
+        <h1>
+            Naa Food <span class="heart">♥</span>
+        </h1>
+
+        <p>
+            Jasa Order KopKen • Praktis • Hemat • Bikin Nagih!
+        </p>
+
+    </header>
+
+
+    <!-- INFO -->
+
+    <div class="info-container">
+
+        <div class="info-box">
+
+            <div class="minimal">
+                ♥ MINIMAL ORDER 2 ITEM ♥
+            </div>
+
+            <p>
+                Harga yang tertera adalah harga jasdor.
+            </p>
+
+            <p>
+                <strong>Sistem pick up di outlet.</strong>
+            </p>
+
+            <p>
+                Naa Food bukan layanan delivery.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <main class="container">
+
+
+        <!-- COFFEE -->
+
+        <section class="section">
+
+            <div class="section-title">
+                <span>☕ Coffee</span>
+            </div>
+
+            <div class="menu-grid">
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Toffee Nut Aren Latte
+                    </div>
+                    <div class="price">
+                        R 14.500 • L 18.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Toffee Nut Latte
+                    </div>
+                    <div class="price">
+                        R 13.500 • L 17.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Toffee Nut Oat Latte
+                    </div>
+                    <div class="price">
+                        R 15.000 • L 18.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Kopi Kenangan Mantan
+                    </div>
+                    <div class="price">
+                        R 13.500 • L 16.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Spanish Latte
+                    </div>
+                    <div class="price">
+                        R 13.500 • L 17.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Butterscotch Aren Latte
+                    </div>
+                    <div class="price">
+                        R 14.000 • L 17.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Pistachio Aren
+                    </div>
+                    <div class="price">
+                        R 13.500 • L 17.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Americano
+                    </div>
+                    <div class="price">
+                        R 12.500 • L 15.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Avocado Coffee
+                    </div>
+                    <div class="price">
+                        R 18.000 • L 23.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Creamy Aren
+                    </div>
+                    <div class="price">
+                        R 15.000 • L 19.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        Butterscotch Sea Salt Latte
+                    </div>
+                    <div class="price">
+                        R 16.500 • L 20.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">☕</div>
+                    <div class="menu-name">
+                        KKM Frappe
+                    </div>
+                    <div class="price">
+                        R 17.500 • L 21.000
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NON COFFEE -->
+
+        <section class="section">
+
+            <div class="section-title">
+                <span>🥤 Non Coffee</span>
+            </div>
+
+            <div class="menu-grid">
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍋</div>
+                    <div class="menu-name">
+                        Fresh Lemonade
+                    </div>
+                    <div class="price">
+                        L 13.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍵</div>
+                    <div class="menu-name">
+                        Toffee Nut Choco Macchiato
+                    </div>
+                    <div class="price">
+                        R 15.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥛</div>
+                    <div class="menu-name">
+                        Butterscotch Sea Salt Crumble
+                    </div>
+                    <div class="price">
+                        R 15.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥛</div>
+                    <div class="menu-name">
+                        Babyccino
+                    </div>
+                    <div class="price">
+                        R 13.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍪</div>
+                    <div class="menu-name">
+                        Milk Oreo Crumble
+                    </div>
+                    <div class="price">
+                        R 17.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥑</div>
+                    <div class="menu-name">
+                        Avocado Caramel
+                    </div>
+                    <div class="price">
+                        R 18.000 • L 23.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥑</div>
+                    <div class="menu-name">
+                        Avocado Milk
+                    </div>
+                    <div class="price">
+                        R 16.000 • L 21.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍫</div>
+                    <div class="menu-name">
+                        Dutch Choco
+                    </div>
+                    <div class="price">
+                        R 17.000 • L 22.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍫</div>
+                    <div class="menu-name">
+                        Hazelnut Choco Milk Tea
+                    </div>
+                    <div class="price">
+                        R 15.000 • L 19.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🦖</div>
+                    <div class="menu-name">
+                        Milo Dinosaurus
+                    </div>
+                    <div class="price">
+                        R 15.500 • L 19.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍪</div>
+                    <div class="menu-name">
+                        Oreo Shake
+                    </div>
+                    <div class="price">
+                        R 17.000 • L 21.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍵</div>
+                    <div class="menu-name">
+                        Matcha / Outside Matcha
+                    </div>
+                    <div class="price">
+                        R 16.500 • L 20.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍓</div>
+                    <div class="menu-name">
+                        Raspberry Hibiscus
+                    </div>
+                    <div class="price">
+                        R 14.000 • L 17.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍋</div>
+                    <div class="menu-name">
+                        Lemon Black Tea
+                    </div>
+                    <div class="price">
+                        R 13.500 • L 18.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🧋</div>
+                    <div class="menu-name">
+                        Kenangan Milk Tea
+                    </div>
+                    <div class="price">
+                        R 14.500 • L 18.000
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOD -->
+
+        <section class="section">
+
+            <div class="section-title">
+                <span>🍞 Food</span>
+            </div>
+
+            <div class="menu-grid">
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥐</div>
+                    <div class="menu-name">
+                        Choco Croissant
+                    </div>
+                    <div class="price">
+                        13.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥐</div>
+                    <div class="menu-name">
+                        Butter Croissant
+                    </div>
+                    <div class="price">
+                        10.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🥐</div>
+                    <div class="menu-name">
+                        Croissant Abon
+                    </div>
+                    <div class="price">
+                        13.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍞</div>
+                    <div class="menu-name">
+                        Salt Bread Ori
+                    </div>
+                    <div class="price">
+                        9.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍞</div>
+                    <div class="menu-name">
+                        Salt Bread Beef & Cheese
+                    </div>
+                    <div class="price">
+                        11.000
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍞</div>
+                    <div class="menu-name">
+                        Roti Keju Manis
+                    </div>
+                    <div class="price">
+                        9.500
+                    </div>
+                </div>
+
+
+                <div class="menu-card">
+                    <div class="menu-icon">🍞</div>
+                    <div class="menu-name">
+                        Roti Srikaya
+                    </div>
+                    <div class="price">
+                        10.500
+                    </div>
+             
